@@ -9,7 +9,7 @@
   "market_weight": 0.7,
   "min_prob": 0.0,
   "robust": false,
-  "updated": "2026-11-09",
+  "updated": "2026-11-16",
   "stats": {
     "test_bets": 96,
     "test_roi": 0.08291666666666665,
@@ -17,9 +17,9 @@
     "bets": 373,
     "roi": 0.08780160857908847,
     "hit_rate": 0.32707774798927614,
-    "final_bank": 1785.2901388670514,
-    "max_dd_bank": 0.21091238046047406,
-    "holdout_from": "2023-11-11",
+    "final_bank": 1785.290138536054,
+    "max_dd_bank": 0.21091238073166535,
+    "holdout_from": "2023-11-12",
     "leagues": [
       "E0",
       "E1",
