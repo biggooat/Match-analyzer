@@ -68,8 +68,8 @@ jobs:
         run: |
           if [ -n "$TELEGRAM_BOT_TOKEN" ]; then FLAG=""; else FLAG="--dry-run"; fi
           python -m match_analyzer notify report --leagues $LEAGUES --last $SEASONS $FLAG
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
           git add strategy/best_strategy.json
           git diff --cached --quiet || (git commit -m "Обновлена стратегия по итогам проверки" && git pull --rebase && git push)
 
@@ -82,8 +82,8 @@ jobs:
 
       - name: Сохранить журнал ставок
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
           git add journal/bets.csv 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -m "Журнал ставок: обновление"
